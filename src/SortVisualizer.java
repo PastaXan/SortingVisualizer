@@ -79,9 +79,9 @@ public class SortVisualizer extends JFrame {
         return list;
     }
 
-    private static final int MAX_ITEMS = 1000;
-    private static final int MAX_STEPS = 400000;
-    private static final long TIMEOUT_MS = 3000;
+    private static final int MAX_ITEMS = 5000;
+    private static final int MAX_STEPS = 4000000;
+    private static final long TIMEOUT_MS = 30000;
     private static final String[] PATTERNS = { "Random", "Already sorted", "Reversed", "Nearly sorted", "Few unique values" };
 
     // ---- controls
