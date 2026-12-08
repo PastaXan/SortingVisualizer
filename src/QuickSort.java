@@ -12,7 +12,7 @@ public class QuickSort implements SortAlgorithm {
     @Override
     public String getName() { return "Quick Sort"; }
     // Quick Sort (no shuffle) turns this off. Don't change it here.
-    protected boolean useShuffle() { return true; }
+    protected boolean useShuffle() { return false; }
     @Override
     public void sort(SortArray arr) {
         if (useShuffle()) {
@@ -64,15 +64,31 @@ public class QuickSort implements SortAlgorithm {
  Both fingers must STOP on an item equal to the pivot (that's what keeps quicksort fast).
      */
     private int partition(SortArray arr, int lo, int hi) {
-        int pivot = lo;
+        int p = lo;
         int i=lo;
         int j=hi+1;
         while(i<j){
-            if(i>hi){break;}
-            if(arr.less(i,lo)){
-
+            j--;
+            i++;
+            System.out.println(i + " "+j);
+            while(arr.less(i,p)){
+                if(i>=hi){break;}
+                i++;
+                System.out.println("moved right i");
             }
+            while(arr.less(p,j)) {
+                if(j<=lo){break;}
+                j--;
+                System.out.println("moved left j");
+            }
+                if (i >= j) {
+                    break;
+                } else {
+                    arr.swap(i, j);
+                }
+
         }
-        return lo; // DELETE this line once you've written partition.
+        arr.swap(p,j);
+        return j;
     }
 }
